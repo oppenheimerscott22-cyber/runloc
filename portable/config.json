@@ -1,0 +1,7 @@
+{
+  "host": "runapi.hxhh.tech",
+  "tenant_id": "1790266596154019842",
+  "task_name": "2026年秋季校园跑",
+  "daily_cap": 2,
+  "chunk_default": 3000
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="xposedscope">
+        <!-- 微信：小程序宿主的定位全部由微信代理 -->
+        <item>com.tencent.mm</item>
+        <!-- 汇海跑步 / 小海悦动 原生 App -->
+        <item>com.huihai.touristrunning</item>
+    </string-array>
+</resources>

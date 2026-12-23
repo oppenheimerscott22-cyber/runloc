@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">跑步助手</string>
+    <string name="title">定位轨迹模拟</string>
+    <string name="hint_lat">起点纬度</string>
+    <string name="hint_lng">起点经度</string>
+    <string name="hint_km">目标里程 km</string>
+    <string name="hint_pace">配速 min/km</string>
+    <string name="btn_here">用当前位置作起点</string>
+    <string name="btn_start">开始</string>
+    <string name="btn_stop">停止</string>
+    <string name="btn_dev">打开开发者选项</string>
+    <string name="loop">操场绕圈</string>
+    <string name="st_ok">模拟位置已授权 · 待机</string>
+    <string name="st_no_mock">模拟位置未授权：开发者选项 → 选择模拟位置信息应用 → 选「跑步助手」</string>
+    <string name="st_no_perm">缺少定位权限，请先允许</string>
+    <string name="st_run">运行中</string>
+    <string name="notif_title">轨迹模拟运行中</string>
+    <string name="notif_text">正在推送模拟定位，请保持运行</string>
+    <string name="warn_km">里程或配速不合法</string>
+    <string name="warn_latlng">经纬度不合法</string>
+</resources>

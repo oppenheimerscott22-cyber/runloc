@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.rea.runloc">
+
+    <application
+        android:allowBackup="false"
+        android:label="runloc"
+        android:hasCode="true">
+
+        <!-- LSPosed 模块标记（三条元数据必须齐全） -->
+        <meta-data android:name="xposedmodule"      android:value="true"/>
+        <meta-data android:name="xposeddescription" android:value="定位伪造 for 微信小程序 / 校园跑 App"/>
+        <meta-data android:name="xposedminversion"  android:value="82"/>
+        <meta-data android:name="xposedscope"       android:resource="@array/xposedscope"/>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,61 @@
+汇海跑步 · 成绩直传工具（便携版）
+==================================
+
+整个 portable 文件夹拷到任意 Windows 电脑就能用，没有写死路径、没有写死用户目录、没有写死 Python 路径。
+
+一、新电脑上怎么跑
+------------------
+1. 拷走整个 portable 文件夹（或 run_tool-portable.zip 解压），放在哪都行，路径带中文/空格也行。
+2. 电脑上要有 Python 3.8+（任一版本）：
+   - 装了并加了 PATH：bat 会自动找到（py -3 / python）；
+   - 没加到 PATH：bat 会去 %LOCALAPPDATA%\Programs\Python\Python3*、%LOCALAPPDATA%\Python\pythoncore-*、
+     %ProgramFiles%\Python3* 里找；
+   - 都没有：把一个 embeddable python 解压到 portable\python\（即 portable\python\python.exe）。
+3. 电脑上登录 PC 微信，从【企业微信联系人入口】打开一次「汇海跑步」小程序，停在小程序页别关
+   （工具是从 WeChatAppEx.exe 的内存里读 accessToken）。
+4. 双击 run_tool.bat，菜单：
+     1 查看进度   -> 能打印总里程/有效条数 = token 有效
+     2 读取 token -> 打印当前 token
+     3 刷到指定公里数 -> 输入目标(如 82)，每段米数回车=3000
+     4 手动传一条 -> 米数 + 日期
+   （菜单 0 退出）
+
+二、命令行等价写法
+------------------
+  run_tool.bat status
+  run_tool.bat token
+  run_tool.bat fill 82
+  run_tool.bat fill 82 --chunk 4000
+  run_tool.bat one 3000 2026-12-12
+
+三、跟本机旧版的区别（为什么换机器也能用）
+------------------------------------------
+- taskId、打卡点 checkInPointList、checkInDotNumber、单条上限 taskDistanceMax：
+  运行时从 /app-api/run/homework-task/pageV2 的任务对象里实时读，不再写死。
+- 上传时把 token / taskId / 打卡点 / 打卡点数通过环境变量 FL_TOKEN、FL_TASK_ID、
+  FL_CHECKIN_POINTS、FL_CHECKIN_DOTS 传给 run_upload.py。
+- run_upload.py 不再内置旧 token；payload 文件写系统 %TEMP%\upload_payload.json（不再写 C:\Temp）。
+- 每次请求前都重新从 WeChatAppEx 内存取一次有效 token，token 被顶掉时重新登录一次小程序即可。
+
+四、config.json（可选）
+-----------------------
+  host         runapi.hxhh.tech
+  tenant_id    1790266596154019842
+  task_name    2026年秋季校园跑   （任务列表里按名字找；找不到就用第一条）
+  daily_cap    2                  （每天最多有效条数）
+  chunk_default 3000              （fill 默认每段米数）
+
+五、规则（工具已内置）
+----------------------
+- 每天最多 2 条有效记录（按 playStartTime 的日期算），超出判 playStatus 7。
+- 单条最多计 taskDistanceMax（本任务 6000 m）。
+- 任务：2026年秋季校园跑，打卡 4 个（取 checkInPointList 最后 4 个点）。
+
+六、目录
+--------
+  run_tool.bat            入口（自动找 Python）
+  config.json             配置
+  tools\run_tool.py       主程序（菜单/status/token/fill/one）
+  tools\run_upload.py     构造并上传一条记录
+  tools\wxtoken.py        扫 WeChatAppEx.exe 内存取 accessToken
+  tools\watch_token.py    轮询等 token，写 %TEMP%\valid_token.txt
